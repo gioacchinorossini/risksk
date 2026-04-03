@@ -173,7 +173,7 @@ class _MainMapScreenState extends State<MainMapScreen> {
               borderRadius: BorderRadius.circular(20),
               boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.1), blurRadius: 20, offset: const Offset(0, 10))],
             ),
-            child: const Row(children: [Icon(LucideIcons.search, size: 20, color: Colors.slateGrey), SizedBox(width: 12), Text('Search resources...', style: TextStyle(color: Colors.slateGrey))]),
+            child: const Row(children: [Icon(LucideIcons.search, size: 20, color: Colors.blueGrey), SizedBox(width: 12), Text('Search resources...', style: TextStyle(color: Colors.blueGrey))]),
           ),
         ),
         Positioned(
@@ -225,18 +225,18 @@ class ReportCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: const EdgeInsets.bottom(16),
+      margin: const EdgeInsets.only(bottom: 16),
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(20), border: Border.all(color: Colors.slate.withOpacity(0.1))),
+      decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(20), border: Border.all(color: Colors.grey.withOpacity(0.1))),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Container(width: 4, height: 40, decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(2))),
           const SizedBox(width: 16),
           Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [Text(title, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)), Text(time, style: const TextStyle(color: Colors.slateGrey, fontSize: 12))]),
+            Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [Text(title, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)), Text(time, style: const TextStyle(color: Colors.blueGrey, fontSize: 12))]),
             const SizedBox(height: 4),
-            Text(desc, style: const TextStyle(color: Colors.slateGrey, fontSize: 14)),
+            Text(desc, style: const TextStyle(color: Colors.blueGrey, fontSize: 14)),
           ])),
         ],
       ),
@@ -275,7 +275,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   child: Row(children: [
                     CircleAvatar(radius: 28, backgroundColor: Colors.cyan.withOpacity(0.1), child: const Icon(LucideIcons.user, color: Colors.cyan)),
                     const SizedBox(width: 16),
-                    Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(_user!['name'] ?? '', style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 18)), Text(_user!['email'] ?? '', style: const TextStyle(color: Colors.slateGrey))]),
+                    Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(_user!['name'] ?? '', style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 18)), Text(_user!['email'] ?? '', style: const TextStyle(color: Colors.blueGrey))]),
                   ]),
                 ),
                 const Spacer(),
@@ -285,7 +285,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   child: const Text('Sign Out', style: TextStyle(fontWeight: FontWeight.bold)),
                 ),
               ] else ...[
-                const Text('Sign in to stay synchronized with your active regions and reports.', style: TextStyle(color: Colors.slateGrey, fontSize: 16)),
+                const Text('Sign in to stay synchronized with your active regions and reports.', style: TextStyle(color: Colors.blueGrey, fontSize: 16)),
                 const Spacer(),
                 ElevatedButton(
                   onPressed: () async { final r = await Navigator.push(context, MaterialPageRoute(builder: (c) => const LoginScreen())); if (r != null) _load(); },
@@ -293,7 +293,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   child: const Text('Sign In', style: TextStyle(fontWeight: FontWeight.bold)),
                 ),
                 const SizedBox(height: 12),
-                OutlinedButton(onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (c) => const RegisterScreen())), style: OutlinedButton.styleFrom(minimumSize: const Size(double.infinity, 60), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20))), child: const Text('Create Account', style: TextStyle(color: Colors.slateGrey, fontWeight: FontWeight.bold))),
+                OutlinedButton(onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (c) => const RegisterScreen())), style: OutlinedButton.styleFrom(minimumSize: const Size(double.infinity, 60), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20))), child: const Text('Create Account', style: TextStyle(color: Colors.blueGrey, fontWeight: FontWeight.bold))),
               ],
             ],
           ),
