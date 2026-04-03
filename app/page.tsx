@@ -38,7 +38,7 @@ export default function Home() {
           <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-cyan-400 to-blue-600 flex items-center justify-center shadow-lg shadow-cyan-500/20">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4 text-white"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"></polygon><line x1="9" y1="3" x2="9" y2="18"></line><line x1="15" y1="6" x2="15" y2="21"></line></svg>
           </div>
-          <h1 className="text-xl font-bold tracking-tight text-slate-900/90 bg-clip-text">GeoIntelligence</h1>
+          <h1 className="text-xl font-bold tracking-tight text-slate-900/90 bg-clip-text">Map Viewer</h1>
         </div>
         <nav className="text-sm font-medium text-slate-500 hidden sm:flex gap-8">
           <a href="#" className="hover:text-cyan-600 transition-colors">Dashboard</a>
@@ -78,7 +78,7 @@ export default function Home() {
             <div>
               <h2 className="text-3xl font-semibold tracking-tight text-slate-900 mb-2">Global Overview</h2>
               <p className="text-slate-500 text-sm max-w-xl">
-                Real-time interactive monitoring dashboard. Pan and zoom seamlessly across critical intelligence areas.
+                Real-time interactive monitoring dashboard. Pan and zoom seamlessly across key locations.
               </p>
             </div>
             <div className="hidden sm:flex items-center gap-2">
@@ -97,7 +97,7 @@ export default function Home() {
       </main>
 
       <footer className="py-6 text-center text-xs text-slate-400 border-t border-slate-200/50">
-        &copy; {new Date().getFullYear()} GeoIntelligence Systems. All rights reserved. Built with Next.js & Leaflet.
+        &copy; {new Date().getFullYear()} Map Viewer Systems. All rights reserved. Built with Next.js & Leaflet.
       </footer>
     </div>
   );

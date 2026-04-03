@@ -127,10 +127,10 @@ function Sidebar({ isOpen, searchQuery, setSearchQuery, onResultClick, placeResu
         <div className="mb-8">
 
 
-          <h3 className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4">Environment Status</h3>
+          <h3 className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4">System Status</h3>
           <div className="grid grid-cols-1 gap-3">
             <div className="p-3 bg-red-50 rounded-xl border border-red-100">
-              <div className="text-xs text-red-600 font-semibold mb-1">Active Hazards</div>
+              <div className="text-xs text-red-600 font-semibold mb-1">Active Reports</div>
               <div className="text-2xl font-bold text-red-700">3</div>
             </div>
             <div className="p-3 bg-emerald-50 rounded-xl border border-emerald-100">
@@ -141,11 +141,11 @@ function Sidebar({ isOpen, searchQuery, setSearchQuery, onResultClick, placeResu
         </div>
 
         <div className="mb-8">
-          <h3 className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4">Focus Categories</h3>
+          <h3 className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4">Map Layers</h3>
           <ul className="space-y-4">
             <li className="flex items-center gap-3 text-sm text-slate-600 font-medium hover:text-cyan-600 cursor-pointer transition-colors">
               <div className="w-2 h-2 rounded-full bg-red-500"></div>
-              Volcanic Risk Zones
+              Volcano Monitoring
             </li>
             <li className="flex items-center gap-3 text-sm text-slate-600 font-medium hover:text-cyan-600 cursor-pointer transition-colors">
               <div className="w-2 h-2 rounded-full bg-cyan-500"></div>
@@ -163,13 +163,13 @@ function Sidebar({ isOpen, searchQuery, setSearchQuery, onResultClick, placeResu
         </div>
 
         <div className="mb-8">
-          <h3 className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4">Recent Intel</h3>
+          <h3 className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4">Recent Activity</h3>
           <div className="space-y-4">
             <div className="flex gap-3">
               <div className="mt-1 w-1.5 h-1.5 bg-orange-500 rounded-full shrink-0"></div>
               <div>
                 <p className="text-xs font-bold text-slate-800">Mayon Activity Monitor</p>
-                <p className="text-[10px] text-slate-500">Increased seismic activity detected within PDZ sector.</p>
+                <p className="text-[10px] text-slate-500">Increased activity detected within designated zone.</p>
               </div>
             </div>
             <div className="flex gap-3">
@@ -396,7 +396,7 @@ export default function MapComponent({ user, loading }: { user: any, loading: bo
                 <Popup>
                   <div className="p-1">
                     <h3 className="text-sm font-bold text-slate-900 mb-1">{zone.title}</h3>
-                    <p className="text-xs text-slate-600 leading-relaxed font-medium">Risk Perimeter Active</p>
+                    <p className="text-xs text-slate-600 leading-relaxed font-medium">Monitoring Active</p>
                   </div>
                 </Popup>
               </Circle>
@@ -405,7 +405,7 @@ export default function MapComponent({ user, loading }: { user: any, loading: bo
                 <Popup>
                   <div className="p-1">
                     <h3 className="text-sm font-bold text-slate-900 mb-1">{zone.title}</h3>
-                    <p className="text-xs text-slate-600 leading-relaxed font-medium">Regional Alert Sector</p>
+                    <p className="text-xs text-slate-600 leading-relaxed font-medium">Active Zone</p>
                   </div>
                 </Popup>
               </Polygon>
