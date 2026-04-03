@@ -58,7 +58,7 @@ export default function LoginPage() {
               </div>
               <h1 className="text-2xl font-bold text-slate-800 tracking-tight">Intelligence Node</h1>
             </div>
-            <p className="text-slate-500 text-sm font-medium">Verify your credentials.</p>
+            <p className="text-slate-500 text-sm font-medium">Sign in to your account.</p>
           </div>
 
           <form onSubmit={handleSubmit} className="p-8 space-y-6">
@@ -111,7 +111,7 @@ export default function LoginPage() {
                 <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
               ) : (
                 <>
-                  Establish Connection
+                  Sign In
                   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4 group-hover:translate-x-1 transition-transform"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                 </>
               )}
@@ -121,7 +121,7 @@ export default function LoginPage() {
               <p className="text-slate-400 text-xs font-medium">
                 New operative?{" "}
                 <Link href="/register" className="text-cyan-600 hover:text-cyan-700 font-bold hover:underline transition-all">
-                  Register protocol here
+                  Create an account here
                 </Link>
               </p>
             </div>

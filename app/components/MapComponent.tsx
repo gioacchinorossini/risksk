@@ -193,10 +193,10 @@ function Sidebar({ isOpen, searchQuery, setSearchQuery, onResultClick, placeResu
 
           {!loading && !user ? (
             <div className="p-4 bg-cyan-600 rounded-2xl text-white shadow-xl shadow-cyan-500/20 group hover:bg-cyan-500 transition-all">
-              <div className="text-[10px] text-cyan-200 uppercase tracking-widest font-bold mb-2">Restricted Node</div>
-              <div className="text-sm font-semibold mb-3 tracking-tight">Intelligence requires authorization.</div>
+              <div className="text-[10px] text-cyan-200 uppercase tracking-widest font-bold mb-2">Restricted Area</div>
+              <div className="text-sm font-semibold mb-3 tracking-tight">Login to access full features.</div>
               <Link href="/login" className="flex items-center justify-center gap-2 w-full bg-white text-cyan-600 py-2 rounded-xl text-xs font-bold hover:bg-slate-50 transition-colors">
-                Initialize Login
+                Sign In
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="w-3.5 h-3.5"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
               </Link>
             </div>
