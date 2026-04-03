@@ -1,5 +1,7 @@
 "use client";
 
+import { useState, useEffect } from "react";
+import Link from "next/link";
 import dynamic from 'next/dynamic';
 
 const MapComponent = dynamic(() => import('./components/MapComponent'), {
@@ -12,6 +14,23 @@ const MapComponent = dynamic(() => import('./components/MapComponent'), {
 });
 
 export default function Home() {
+  const [user, setUser] = useState<any>(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    fetch("/api/auth/me")
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.user) setUser(data.user);
+      })
+      .finally(() => setLoading(false));
+  }, []);
+
+  const handleLogout = async () => {
+    await fetch("/api/auth/logout", { method: "POST" });
+    window.location.reload();
+  };
+
   return (
     <div className="flex flex-col min-h-screen bg-slate-50 font-sans text-slate-900 selection:bg-cyan-500/30">
       <header className="px-8 py-6 border-b border-slate-200 flex items-center justify-between bg-white/70 backdrop-blur-md sticky top-0 z-50">
@@ -26,6 +45,31 @@ export default function Home() {
           <a href="#" className="hover:text-cyan-600 transition-colors">Analytics</a>
           <a href="#" className="text-slate-900 font-semibold border-b-2 border-cyan-500 pb-1">Live Map</a>
         </nav>
+        <div className="flex items-center gap-4">
+          {!loading && (
+            user ? (
+              <div className="flex items-center gap-3 bg-slate-50 border border-slate-200 pl-3 pr-1 py-1 rounded-full shadow-sm hover:shadow-md transition-all">
+                <span className="text-xs font-bold text-slate-600 px-1">{user.name}</span>
+                <button 
+                  onClick={handleLogout}
+                  className="bg-white hover:bg-red-50 text-slate-400 hover:text-red-500 p-1.5 rounded-full border border-slate-100 transition-all shadow-sm"
+                  title="Logout Session"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="w-3.5 h-3.5"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                </button>
+              </div>
+            ) : (
+              <div className="flex items-center gap-2">
+                <Link href="/login" className="text-xs font-bold text-slate-500 hover:text-cyan-600 px-3 py-1.5 transition-all">
+                  Sign In
+                </Link>
+                <Link href="/register" className="text-xs font-bold bg-slate-900 text-white px-4 py-2 rounded-full hover:bg-cyan-600 shadow-lg shadow-slate-900/10 transition-all">
+                  Register
+                </Link>
+              </div>
+            )
+          )}
+        </div>
       </header>
 
       <main className="flex-1 flex flex-col items-center justify-center p-6 md:p-8 lg:p-12">
