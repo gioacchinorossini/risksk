@@ -371,7 +371,7 @@ class SidebarDrawer extends StatelessWidget {
     );
   }
 
-  Widget _drawerItem(IconData icon, String label, {bool isSelected = false}) => ListTile(leading: Icon(icon, color: isSelected ? Colors.cyan : Colors.slateGrey), title: Text(label, style: TextStyle(color: isSelected ? Colors.cyan : Colors.slateGrey, fontWeight: isSelected ? FontWeight.bold : FontWeight.normal)), isSelected: isSelected);
+  Widget _drawerItem(IconData icon, String label, {bool isSelected = false}) => ListTile(leading: Icon(icon, color: isSelected ? Colors.cyan : Colors.blueGrey), title: Text(label, style: TextStyle(color: isSelected ? Colors.cyan : Colors.blueGrey, fontWeight: isSelected ? FontWeight.bold : FontWeight.normal)), selected: isSelected);
 }
 
 // --- Models ---
