@@ -18,42 +18,71 @@ function RecenterMap({ center }: { center: [number, number] }) {
 }
 
 
+function HUD({ userCount, alertCount }: { userCount: number; alertCount: number }) {
+  return (
+    <div className="absolute top-6 right-6 z-10 flex gap-3 pointer-events-none">
+      <div className="bg-white/80 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-xl border border-white/50 flex items-center gap-3 animate-in fade-in slide-in-from-right-4">
+        <div className="w-8 h-8 rounded-full bg-cyan-100 flex items-center justify-center text-cyan-600">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <div>
+          <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest leading-none mb-1">Network</p>
+          <p className="text-sm font-black text-slate-800 leading-none">{userCount} Active</p>
+        </div>
+      </div>
+      <div className="bg-slate-900/90 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-xl border border-slate-800 flex items-center gap-3 animate-in fade-in slide-in-from-right-4 duration-500">
+        <div className="w-8 h-8 rounded-full bg-red-500 flex items-center justify-center text-white">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+        </div>
+        <div>
+          <p className="text-[10px] font-bold text-slate-500 uppercase tracking-widest leading-none mb-1">Alerts</p>
+          <p className="text-sm font-black text-white leading-none">{alertCount} Priority</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function Legend() {
   return (
-    <div className="absolute bottom-6 right-6 z-10 bg-white/90 backdrop-blur-md p-3 rounded-lg shadow-lg border border-slate-200 text-xs space-y-3">
-      <div className="font-bold text-slate-800 border-b border-slate-200 pb-1">Map Legend</div>
-      <div className="space-y-2">
-        <div className="flex items-center gap-2 font-medium text-slate-600">Risk Areas</div>
-        <div className="flex items-center gap-2 pl-1"><div className="w-3 h-3 bg-red-500 rounded-full"></div> High Risk</div>
-        <div className="flex items-center gap-2 pl-1"><div className="w-3 h-3 bg-orange-500 rounded-full"></div> Alert Area</div>
-        <div className="flex items-center gap-2 pl-1"><div className="w-3 h-3 bg-cyan-500"></div> Flood Zone</div>
+    <div className="absolute bottom-6 right-6 z-10 bg-white/80 backdrop-blur-xl p-4 rounded-2xl shadow-2xl border border-white/50 text-xs space-y-4 min-w-[200px] animate-in fade-in slide-in-from-bottom-4">
+      <div className="flex items-center justify-between border-b border-slate-200/50 pb-2">
+        <span className="font-black text-slate-800 uppercase tracking-tighter text-sm">Cartography</span>
+        <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse"></div>
       </div>
-      <div className="space-y-2">
-        <div className="flex items-center gap-2 font-medium text-slate-600">Points of Interest</div>
-        <div className="flex items-center gap-2 pl-1">
-          <div className="w-4 h-4 bg-emerald-500 rounded flex items-center justify-center text-white">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="w-2.5 h-2.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+      
+      <div className="space-y-3">
+        <div className="grid grid-cols-2 gap-2">
+          <div className="flex flex-col gap-1">
+            <div className="h-1 w-full bg-red-500 rounded-full"></div>
+            <span className="text-[10px] font-bold text-slate-500">High Risk</span>
           </div>
-          Evacuation Center
+          <div className="flex flex-col gap-1">
+            <div className="h-1 w-full bg-orange-500 rounded-full"></div>
+            <span className="text-[10px] font-bold text-slate-500">Alert Zone</span>
+          </div>
         </div>
-        <div className="flex items-center gap-2 pl-1">
-          <div className="w-4 h-4 bg-orange-500 rounded flex items-center justify-center text-white">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="w-2.5 h-2.5"><path d="M3 21h18"></path><path d="M6 21V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v17"></path></svg>
+
+        <div className="space-y-2.5 pt-1">
+          <div className="flex items-center gap-3">
+            <div className="w-6 h-6 bg-emerald-500 rounded-lg flex items-center justify-center text-white shadow-md shadow-emerald-500/20">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="w-3.5 h-3.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+            </div>
+            <span className="font-semibold text-slate-700">Shelters</span>
           </div>
-          Government Office
-        </div>
-        <div className="flex items-center gap-2 pl-1">
-          <div className="w-4 h-4 bg-blue-500 rounded-full flex items-center justify-center text-white shadow-sm">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="w-2.5 h-2.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path></svg>
+          <div className="flex items-center gap-3">
+            <div className="w-6 h-6 bg-orange-500 rounded-lg flex items-center justify-center text-white shadow-md shadow-orange-500/20">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="w-3.5 h-3.5"><path d="M3 21h18"></path><path d="M6 21V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v17"></path></svg>
+            </div>
+            <span className="font-semibold text-slate-700">Institutional</span>
           </div>
-          Landmark
-        </div>
-        <div className="flex items-center gap-2 pl-1">
-          <div className="relative w-3 h-3 flex items-center justify-center">
-            <div className="absolute w-full h-full bg-cyan-400 rounded-full animate-ping opacity-60"></div>
-            <div className="relative w-2 h-2 bg-cyan-500 rounded-full border border-white"></div>
+          <div className="flex items-center gap-3">
+            <div className="relative w-6 h-6 flex items-center justify-center">
+              <div className="absolute w-full h-full bg-cyan-400 rounded-full animate-ping opacity-30"></div>
+              <div className="relative w-2.5 h-2.5 bg-cyan-600 rounded-full border-2 border-white shadow-lg"></div>
+            </div>
+            <span className="font-semibold text-slate-700">Real-time Location</span>
           </div>
-          Your Location
         </div>
       </div>
     </div>
@@ -450,6 +479,7 @@ export default function MapComponent({ user, loading }: { user: any, loading: bo
           )}
         </MapContainer>
 
+        <HUD userCount={12} alertCount={3} />
         <Legend />
 
         <button
