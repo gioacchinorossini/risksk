@@ -23,7 +23,6 @@ export default function LoginPage() {
     e.preventDefault();
     setLoading(true);
     setError("");
-    setSuccess("");
 
     try {
       const res = await fetch("/api/auth/login", {
@@ -35,7 +34,7 @@ export default function LoginPage() {
       const data = await res.json();
       if (!res.ok) throw new Error(data.message || "Failed to login");
 
-      window.location.href = "/"; // Refresh and redirect
+      window.location.href = "/"; // Force refresh to update user state
     } catch (err: any) {
       setError(err.message);
     } finally {
