@@ -91,7 +91,7 @@ export default function Home() {
           </div>
           
           <div className="w-full flex-1 min-h-[500px] rounded-2xl relative p-[2px] bg-gradient-to-b from-slate-200 to-transparent shadow-2xl shadow-cyan-900/5">
-            <MapComponent />
+            <MapComponent user={user} loading={loading} />
           </div>
         </div>
       </main>

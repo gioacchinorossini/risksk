@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { MapContainer, TileLayer, Marker, Popup, ZoomControl, useMap, Circle, Polygon } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import L from "leaflet";
@@ -59,12 +60,14 @@ function Legend() {
   );
 }
 
-function Sidebar({ isOpen, searchQuery, setSearchQuery, onResultClick, placeResults }: { 
+function Sidebar({ isOpen, searchQuery, setSearchQuery, onResultClick, placeResults, user, loading }: { 
   isOpen: boolean; 
   searchQuery: string; 
   setSearchQuery: (val: string) => void; 
   onResultClick: (pos: [number, number]) => void;
   placeResults: any[];
+  user: any;
+  loading: boolean;
 }) {
   const filtered = [
     ...landmarks.map(l => ({ ...l, iconType: 'landmark' })),
@@ -188,14 +191,25 @@ function Sidebar({ isOpen, searchQuery, setSearchQuery, onResultClick, placeResu
 
         <div className="mt-8 border-t border-slate-100 pt-8">
 
-          <div className="p-4 bg-slate-900 rounded-2xl text-white shadow-xl">
-            <div className="text-[10px] text-slate-400 uppercase tracking-widest font-bold mb-2">Intelligence Node</div>
-            <div className="text-sm font-semibold mb-1 italic">Baclod-PH Node 01</div>
-            <div className="text-xs text-slate-500 flex items-center gap-1.5 leading-none">
-              <span className="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse"></span>
-              Syncing Live Data...
+          {!loading && !user ? (
+            <div className="p-4 bg-cyan-600 rounded-2xl text-white shadow-xl shadow-cyan-500/20 group hover:bg-cyan-500 transition-all">
+              <div className="text-[10px] text-cyan-200 uppercase tracking-widest font-bold mb-2">Restricted Node</div>
+              <div className="text-sm font-semibold mb-3 tracking-tight">Intelligence requires authorization.</div>
+              <Link href="/login" className="flex items-center justify-center gap-2 w-full bg-white text-cyan-600 py-2 rounded-xl text-xs font-bold hover:bg-slate-50 transition-colors">
+                Initialize Login
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="w-3.5 h-3.5"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+              </Link>
             </div>
-          </div>
+          ) : (
+            <div className="p-4 bg-slate-900 rounded-2xl text-white shadow-xl">
+              <div className="text-[10px] text-slate-400 uppercase tracking-widest font-bold mb-2">Intelligence Node</div>
+              <div className="text-sm font-semibold mb-1 italic">{user?.name ? `${user.name.split(' ')[0]}'s Segment` : 'Baclod-PH Node 01'}</div>
+              <div className="text-xs text-slate-500 flex items-center gap-1.5 leading-none">
+                <span className={`w-1.5 h-1.5 ${user ? 'bg-green-500 animate-pulse' : 'bg-orange-500'} rounded-full`}></span>
+                {user ? 'Authorized Access' : 'Guest Mode Active'}
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </aside>
@@ -274,7 +288,7 @@ const landmarks = [
 
 // --- Main component ---
 
-export default function MapComponent() {
+export default function MapComponent({ user, loading }: { user: any, loading: boolean }) {
   const [mounted, setMounted] = useState(false);
   const [userLocation, setUserLocation] = useState<[number, number] | null>(null);
   const [isLocating, setIsLocating] = useState(false);
@@ -343,6 +357,8 @@ export default function MapComponent() {
         setSearchQuery={setSearchQuery} 
         onResultClick={handleResultClick}
         placeResults={placeResults}
+        user={user}
+        loading={loading}
       />
 
 
