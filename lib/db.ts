@@ -14,12 +14,13 @@ export const ensureUserTable = async () => {
   const connection = await pool.getConnection();
   try {
     await connection.execute(`
-      CREATE TABLE IF NOT EXISTS users (
-        id INT AUTO_INCREMENT PRIMARY KEY,
-        name VARCHAR(255) NOT NULL,
-        email VARCHAR(255) UNIQUE NOT NULL,
-        password VARCHAR(255) NOT NULL,
-        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      CREATE TABLE IF NOT EXISTS User (
+        id VARCHAR(191) PRIMARY KEY,
+        name VARCHAR(191) NOT NULL,
+        email VARCHAR(191) UNIQUE NOT NULL,
+        password VARCHAR(191) NOT NULL,
+        emailVerified DATETIME(3),
+        image VARCHAR(191)
       )
     `);
   } finally {

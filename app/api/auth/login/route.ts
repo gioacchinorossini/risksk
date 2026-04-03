@@ -13,7 +13,7 @@ export async function POST(request: Request) {
 
     await ensureUserTable();
 
-    const [rows]: [any, any] = await pool.query('SELECT * FROM users WHERE email = ?', [email]);
+    const [rows]: [any, any] = await pool.query('SELECT * FROM User WHERE email = ?', [email]);
     const user = rows[0];
 
     if (!user) {
