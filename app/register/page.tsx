@@ -48,7 +48,7 @@ export default function RegisterPage() {
               <div className="w-10 h-10 bg-cyan-500 rounded-xl flex items-center justify-center text-white shadow-lg shadow-cyan-500/20">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="w-6 h-6"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z"/><circle cx="12" cy="10" r="3"/></svg>
               </div>
-              <h1 className="text-2xl font-bold text-slate-800 tracking-tight">Intelligence Node</h1>
+              <h1 className="text-2xl font-bold text-slate-800 tracking-tight">GeoIntelligence</h1>
             </div>
             <p className="text-slate-500 text-sm font-medium">Create your account here.</p>
           </div>
@@ -81,7 +81,7 @@ export default function RegisterPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   className="w-full bg-slate-100/50 border border-slate-200 rounded-xl py-3 px-4 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500/20 focus:border-cyan-500 transition-all placeholder:text-slate-300 font-medium text-slate-800"
-                  placeholder="operative@node.net"
+                  placeholder="user@email.com"
                 />
               </div>
 
@@ -125,7 +125,7 @@ export default function RegisterPage() {
           <div className="p-4 bg-slate-50 border-t border-slate-100 text-center">
             <span className="text-[9px] text-slate-400 font-bold uppercase tracking-[0.2em] flex items-center justify-center gap-2">
               <span className="w-1 h-1 bg-green-500 rounded-full"></span>
-              Secure Database Sync Active
+              Fast & Secure Registration
             </span>
           </div>
         </div>

@@ -21,7 +21,7 @@ function RecenterMap({ center }: { center: [number, number] }) {
 function Legend() {
   return (
     <div className="absolute bottom-6 right-6 z-10 bg-white/90 backdrop-blur-md p-3 rounded-lg shadow-lg border border-slate-200 text-xs space-y-3">
-      <div className="font-bold text-slate-800 border-b border-slate-200 pb-1">Map Intelligence</div>
+      <div className="font-bold text-slate-800 border-b border-slate-200 pb-1">Map Legend</div>
       <div className="space-y-2">
         <div className="flex items-center gap-2 font-medium text-slate-600">Risk Areas</div>
         <div className="flex items-center gap-2 pl-1"><div className="w-3 h-3 bg-red-500 rounded-full"></div> High Risk</div>
@@ -202,11 +202,11 @@ function Sidebar({ isOpen, searchQuery, setSearchQuery, onResultClick, placeResu
             </div>
           ) : (
             <div className="p-4 bg-slate-900 rounded-2xl text-white shadow-xl">
-              <div className="text-[10px] text-slate-400 uppercase tracking-widest font-bold mb-2">Intelligence Node</div>
-              <div className="text-sm font-semibold mb-1 italic">{user?.name ? `${user.name.split(' ')[0]}'s Segment` : 'Baclod-PH Node 01'}</div>
+              <div className="text-[10px] text-slate-400 uppercase tracking-widest font-bold mb-2">Dashboard Status</div>
+              <div className="text-sm font-semibold mb-1 italic">{user?.name ? `${user.name.split(' ')[0]}'s Workspace` : 'Regional Overview'}</div>
               <div className="text-xs text-slate-500 flex items-center gap-1.5 leading-none">
                 <span className={`w-1.5 h-1.5 ${user ? 'bg-green-500 animate-pulse' : 'bg-orange-500'} rounded-full`}></span>
-                {user ? 'Authorized Access' : 'Guest Mode Active'}
+                {user ? 'Session Active' : 'Public Access'}
               </div>
             </div>
           )}
